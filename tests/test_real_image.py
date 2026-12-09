@@ -3,6 +3,8 @@ import sys, os, importlib.util, builtins
 CHIRP = sys.argv[1]; sys.path.insert(0, CHIRP)
 builtins._ = getattr(builtins, "_", lambda s: s)
 here = os.path.dirname(os.path.abspath(__file__))
+from chirp import directory as _dir
+_dir.enable_reregistrations()  # same as CHIRP's File -> Load Module
 spec = importlib.util.spec_from_file_location("wln_kdc1t", os.path.join(here, "..", "wln_kdc1t.py"))
 drv = importlib.util.module_from_spec(spec); spec.loader.exec_module(drv)
 

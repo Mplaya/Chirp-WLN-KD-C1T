@@ -22,7 +22,7 @@ def run(memfile, ready_cb=None, lifetime=120):
         if not buf: continue
         c = buf[:1]
         if c == b"\x02":
-            os.write(m, b"P31183\xff\xff"); buf = buf[1:]
+            os.write(m, b"\x00\x00\x00\x00\x00\x00\xf8\x75"); buf = buf[1:]  # ident of a real KD-C1T
         elif c == b"\x06":
             os.write(m, b"\x06"); buf = buf[1:]
         elif c == b"E":

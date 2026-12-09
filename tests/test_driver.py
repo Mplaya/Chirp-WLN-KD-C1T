@@ -6,6 +6,8 @@ import serial
 import builtins; builtins._ = getattr(builtins, "_", lambda s: s)  # CHIRP gettext
 from chirp import directory, chirp_common, errors
 import fake_kdc1t
+from chirp import directory as _dir
+_dir.enable_reregistrations()  # same as CHIRP's File -> Load Module
 spec = importlib.util.spec_from_file_location("wln_kdc1t", os.path.join(here, "..", "wln_kdc1t.py"))
 drv = importlib.util.module_from_spec(spec); spec.loader.exec_module(drv)
 
