@@ -243,7 +243,15 @@ class KDC1TRadio(retevis_rt22.KDC1):
                 elements["voice"] = rs
 
     def get_settings(self):
-        top = super().get_settings()
+        # The parent driver reads the whole voice byte (0xFD on these
+        # radios) and logs an error; give it only the low two bits while it
+        # builds the settings, then put the original byte back.
+        raw = int(self._memobj.settings.voice)
+        self._memobj.settings.voice = raw & 0x03
+        try:
+            top = super().get_settings()
+        finally:
+            self._memobj.settings.voice = raw
         self._replace_voice_setting(top)
         group = RadioSettingGroup("password", "R/W Password")
         current = self._password()
