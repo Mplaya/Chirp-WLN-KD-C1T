@@ -2,11 +2,7 @@
 
 **[Türkçe](#türkçe) · [English](#english)**
 
-Bu proje **TA2BCE – Melih** tarafından geliştirilmiştir.
-
-| | |
-|---|---|
-| 📻 **Amatör Telsiz Bankası** | [mdev.tr/telsizbankasi](https://mdev.tr/telsizbankasi): Sınav hazırlık, Online DMR / Echolink , SSTV, APRS , FT8 ,Mors eğitimi, Türkiye röle rehberi, uydu takibi ve QSO defteri (iOS / Android) 
+Geliştirici / Developed by **TA2BCE – Melih**
 
 ---
 
@@ -15,7 +11,17 @@ Bu proje **TA2BCE – Melih** tarafından geliştirilmiştir.
 Türkiye'de satılan **WLN KD-C1T** (Type-C şarjlı, PMR446, Türkçe sesli anonslu) telsizleri **Windows, macOS ve Linux**'ta **CHIRP** ile programlamak için bir sürücü modülü.
 
 > 📻 **Amatör telsizle ilgileniyorsanız Amatör Telsiz Bankası uygulamamı da deneyin!**
-> Sınav hazırlık, Mors eğitimi, Türkiye röle rehberi, uydu takibi, QSO defteri ve teknik hesaplayıcılar tek uygulamada. Birçok özelliği internetsiz de çalışır.
+>
+> - 🎙️ **Online DMR ve EchoLink:** Telsize gerek kalmadan, internet üzerinden BrandMeister (DMR) ve EchoLink odalarında bas-konuş
+> - 📍 **APRS, çevrimiçi ve çevrimdışı:** Canlı APRS haritası, internet üzerinden mesaj ve konum gönderme; internetsiz çalışan Sesli APRS
+> - 🖼️ **SSTV gönder/çöz:** Resim gönderme ve gelen sinyali yakalayıp çözme, internetsiz
+> - 📡 **Otomatik FT8 çözücü:** FT8 Radarı mikrofonla dinleyip otomatik çözer, internetsiz
+> - 📝 **Amatör telsiz sınavına hazırlık:** Çalışma ve sınav modları, ilerleme takibi
+> - 🔤 **Mors:** Eğitim ve pratik, mikrofondan ve kameradan çözme
+> - 🗼 **Türkiye röle rehberi:** Liste, harita ve favoriler
+> - 🛰️ **Uzay:** ISS ve canlı uydu takibi
+> - 📒 **QSO defteri:** QSL kartları, ADIF aktarımı, görüşme haritası
+> - 🧮 **14 teknik hesaplama:** Anten yapımı ve atölye rehberleri
 >
 > [**App Store (iOS)**](https://apps.apple.com/us/app/amat%C3%B6r-telsiz-bankas%C4%B1/id6769795559) · [**Google Play (Android)**](https://play.google.com/store/apps/details?id=com.mdev.telsizbankasi) · [mdev.tr/telsizbankasi](https://mdev.tr/telsizbankasi)
 
@@ -34,8 +40,7 @@ Bu sürücü, üreticinin Türkiye sürümü programlama yazılımındaki (KDC1_
 
 - 16 kanalın okunması ve yazılması: frekans, CTCSS/DCS tonları, Narrow/Wide, güç, tarama listesi, Busy Lock
 - Ayarlar: squelch, zaman aşımı (TOT), sesli anons (Kapalı / Türkçe / İngilizce), VOX, pil tasarrufu, bip sesi, PF2 tuşu
-- Üretici yazılımının okuma/yazma şifresini görüntüleme ve silme
-- Lisanslı amatör telsiz operatörleri için deneysel 430–440 MHz modeli
+- Lisanslı amatör telsiz operatörleri için 430–440 MHz modeli
 
 ### Gerekenler
 
@@ -67,28 +72,19 @@ Bu sürücü, üreticinin Türkiye sürümü programlama yazılımındaki (KDC1_
 
 "Tone" ve "RX DTCS" sütunlarının boş olması normaldir. Bu sütunlar yalnızca gönderiş ve alışta farklı tonlar kullanıldığında dolar.
 
-### Okuma/yazma şifresi
+### Amatör bant (yalnızca lisanslı operatörler)
 
-Üreticinin yazılımı telsizde kayıtlı 6 haneli bir şifre sorabilir. Bu şifreyi telsiz değil, yalnızca o yazılım kontrol eder. **CHIRP okumak ve yazmak için şifreye ihtiyaç duymaz.**
+Model listesinde ayrı bir **KD-C1T (430-440 HAM)** seçeneği bulunur. Bu model PMR446'ya ek olarak **430–440 MHz** amatör bandına da izin verir.
 
-- **Settings → R/W Password** bölümünde mevcut şifreyi görebilirsiniz.
-- **Remove password on next upload** seçeneğini işaretleyip Upload yaparsanız şifre silinir ve üreticinin yazılımı da artık şifre sormaz.
+Bu model gerçek telsizde test edildi: 433 MHz'e ayarlanan KD-C1T, bir Baofeng ile sorunsuz alış ve gönderiş yaptı.
 
-### Amatör bant (deneysel, yalnızca lisanslı operatörler)
-
-Model listesinde ayrı bir **KD-C1T (430-440 HAM)** seçeneği bulunur. Bu model PMR446'ya ek olarak **430–440 MHz** amatör bandına da izin verir. Bu bant **yalnızca amatör telsiz lisansı olanlar içindir**, lisanssız kullanıcılar PMR446'da kalmalıdır.
-
-Telsizin PMR446 firmware'i bu frekansları kabul etmeyebilir. Önce şöyle deneyin:
-1. Yedek `.img` dosyanızı alın.
-2. Tek bir kanalı 433.xxx MHz'e ve **Low** güce ayarlayıp yazın.
-3. İkinci bir telsizle o frekansta gerçekten alış ve gönderiş yapıp yapmadığını kontrol edin.
-4. Telsizden tekrar okuyup frekansın aynı kalıp kalmadığına bakın.
-
-Frekans değişse de çıkış gücü aynı kalır, yani menzil artmaz.
+- Bu bant **yalnızca amatör telsiz lisansı olanlar içindir**, lisanssız kullanıcılar PMR446'da kalmalıdır.
+- Amatör bantta yayın yaparken çağrı işaretinizi vermeyi unutmayın.
+- Frekans değişse de çıkış gücü aynı kalır, yani menzil artmaz.
 
 ### Notlar
 
-- **PMR446:** Telsiz yalnızca PMR446 kanallarını (446.00625 – 446.19375 MHz) kabul eder. Standart model de bu aralıkla sınırlıdır. Türkiye'de PMR446 için yasal güç sınırı 0.5 W'tır ve bu sürümde "High" zaten en yüksek seviyedir. Güç ayarı programlanabilir hafızada bulunmadığı için yazılımla artırılamaz.
+- **PMR446:** Standart **KD-C1T** modeli PMR446 kanallarıyla (446.00625 – 446.19375 MHz) sınırlıdır. Türkiye'de PMR446 için yasal güç sınırı 0.5 W'tır ve bu sürümde "High" zaten en yüksek seviyedir. Güç ayarı programlanabilir hafızada bulunmadığı için yazılımla artırılamaz.
 - **Sesli anons:** Türkçe firmware bu ayarı baytın yalnızca son 2 bitinde tutar. Üreticinin yazılımı Türkçe anonsu "Chinese" olarak gösterir. CHIRP'te bu seçenek **Turkish** olarak görünür.
 - **VOX:** "Vox" kutusu işaretli olsa bile **VOX Level** "OFF" ise VOX çalışmaz.
 - **Üretici yazılımı "Can not find the file setting.ini!" hatası veriyorsa:** Klasörü `C:\KDC1` gibi Türkçe karakter ve boşluk içermeyen bir yola taşıyın. Program, klasör adında "İ", "ş", "ğ" gibi harfler olduğunda kendi dosyasını bulamaz.
@@ -99,8 +95,7 @@ Frekans değişse de çıkış gücü aynı kalır, yani menzil artmaz.
 |---|---|
 | Gerçek telsizden okuma | ✅ Doğrulandı: 16 kanal ve ayarlar üreticinin yazılımıyla birebir aynı |
 | Gerçek telsize yazma | ✅ Doğrulandı: squelch değiştirilip yazıldı, tekrar okunduğunda yeni değer geldi |
-| Şifre silme | 🧪 Emülatörde test edildi |
-| 430–440 MHz modeli | 🧪 Emülatörde test edildi, gerçek telsizde denenmedi |
+| 430–440 MHz modeli | ✅ Doğrulandı: 433 MHz'de bir Baofeng ile sorunsuz alış ve gönderiş |
 
 Gerçek telsizle yaptığınız denemelerin sonuçlarını **Issues** bölümünden paylaşabilirsiniz.
 
@@ -113,7 +108,7 @@ python3 tests/test_driver.py chirp
 python3 tests/test_real_image.py chirp
 ```
 
-- `tests/test_driver.py`: Sahte bir KD-C1T (`tests/fake_kdc1t.py`) üzerinde CHIRP'in kendi KD-C1 sürücüsünün başarısız olduğunu, bu sürücüyle ise okuma, yazma, şifre silme ve amatör bant doğrulamasının çalıştığını test eder.
+- `tests/test_driver.py`: Sahte bir KD-C1T (`tests/fake_kdc1t.py`) üzerinde CHIRP'in kendi KD-C1 sürücüsünün başarısız olduğunu, bu sürücüyle ise okuma, yazma ve amatör bant doğrulamasının çalıştığını test eder.
 - `tests/test_real_image.py`: Gerçek bir telsizden alınmış dosyayla (`tests/images/WLN_KD-C1T.img`) kanalların ve ayarların doğru çözüldüğünü test eder.
 
 ### Ek araç: protokol tarayıcı
@@ -126,14 +121,32 @@ python3 tools/protocol_scan.py COM1                    # Windows
 python3 tools/protocol_scan.py /dev/cu.usbserial-120   # macOS
 ```
 
+### Geliştirici
+
+**Melih – TA2BCE**
+
+📻 [Amatör Telsiz Bankası](https://mdev.tr/telsizbankasi): Online DMR ve EchoLink, çevrimiçi/çevrimdışı APRS, SSTV, otomatik FT8 çözücü, sınav hazırlık, Mors, Türkiye röle rehberi ve QSO defteri tek uygulamada.
+[App Store](https://apps.apple.com/us/app/amat%C3%B6r-telsiz-bankas%C4%B1/id6769795559) · [Google Play](https://play.google.com/store/apps/details?id=com.mdev.telsizbankasi)
+
+73 de TA2BCE
+
 ---
 
 ## English
 
-A CHIRP driver module for programming the **WLN KD-C1T** (Type-C charging, PMR446) on **Windows, macOS and Linux**.
+A CHIRP driver module for programming the **WLN KD-C1T** (Type-C charging, PMR446, Turkish voice prompts, sold in Turkey) on **Windows, macOS and Linux**.
 
 > 🌍 **Into ham radio? Give my Ham Radio Bank app a try!**
-> Online DMR / Echolink , SSTV, APRS , FT8, Morse training, a worldwide repeater directory, satellite tracking, a QSL logbook and more, all in one app.
+>
+> - 🎙️ **Online DMR and EchoLink:** Push-to-talk in BrandMeister (DMR) and EchoLink rooms over the internet, no radio needed
+> - 📍 **APRS, online and offline:** Send APRS messages and position reports online; Voice APRS works fully offline
+> - 🖼️ **SSTV encode/decode:** Send pictures and capture and decode incoming signals, offline
+> - 📡 **Automatic FT8 decoder:** FT8 Radar listens through the microphone and decodes automatically, offline
+> - 🔤 **Morse:** Training and practice, decoding from the microphone and the camera
+> - 🗼 **Worldwide repeater directory:** List and map views
+> - 🛰️ **Space:** ISS and live satellite tracking
+> - 📒 **QSO logbook:** QSL cards, ADIF transfer, QSO map
+> - 🧮 **14 field calculations:** Antenna building guides and workshop tools
 >
 > [**App Store (iOS)**](https://apps.apple.com/app/id6791782004) · [**Google Play (Android)**](https://play.google.com/store/apps/details?id=com.mdev.hamradiobank) · [mdev.tr/hamradiobank](https://mdev.tr/hamradiobank)
 
@@ -152,8 +165,7 @@ This driver implements the exact protocol used by the vendor's Turkish programmi
 
 - Read and write all 16 channels: frequency, CTCSS/DCS tones, narrow/wide, power, scan list, busy lock
 - Settings: squelch, time-out timer, voice prompts (Off / Turkish / English), VOX, battery save, beep, PF2 key
-- Show and remove the vendor software's read/write password
-- Experimental 430–440 MHz model for licensed amateur radio operators
+- 430–440 MHz model for licensed amateur radio operators
 
 ### Requirements
 
@@ -185,28 +197,19 @@ This driver implements the exact protocol used by the vendor's Turkish programmi
 
 Empty "Tone" and "RX DTCS" columns are normal. They are only filled when transmit and receive use different tones.
 
-### Read/write password
+### Amateur band (licensed operators only)
 
-The vendor software may ask for a 6-character password stored in the radio. Only that software checks it, not the radio itself. **CHIRP never needs the password to read or write.**
+The model list includes a separate **KD-C1T (430-440 HAM)** entry. In addition to PMR446, it allows the **430–440 MHz** amateur band.
 
-- **Settings → R/W Password** shows the current password.
-- Tick **Remove password on next upload** and upload to clear it. The vendor software then stops asking for it.
+This model has been tested on a real radio: a KD-C1T set to 433 MHz transmitted and received without problems with a Baofeng.
 
-### Amateur band (experimental, licensed operators only)
-
-The model list includes a separate **KD-C1T (430-440 HAM)** entry. In addition to PMR446, it allows the **430–440 MHz** amateur band. This band is **for licensed amateur radio operators only**. Unlicensed users must stay on PMR446.
-
-The radio's PMR446 firmware may refuse these frequencies. Test this way first:
-1. Save a backup `.img` file.
-2. Set a single channel to 433.xxx MHz on **Low** power and upload.
-3. Check with a second radio that it really transmits and receives on that frequency.
-4. Read the radio again and confirm the frequency was kept.
-
-Changing the frequency does not change the output power, so it does not increase range.
+- This band is **for licensed amateur radio operators only**. Unlicensed users must stay on PMR446.
+- Remember to identify with your callsign when transmitting on the amateur band.
+- Changing the frequency does not change the output power, so it does not increase range.
 
 ### Notes
 
-- **PMR446:** The radio only accepts the PMR446 channels (446.00625 – 446.19375 MHz), and the standard model is limited to that range. The legal PMR446 power limit is 0.5 W, and "High" is already the highest level on this version. The power level is not stored in the programmable memory, so software cannot raise it.
+- **PMR446:** The standard **KD-C1T** model is limited to the PMR446 channels (446.00625 – 446.19375 MHz). The legal PMR446 power limit is 0.5 W, and "High" is already the highest level on this version. The power level is not stored in the programmable memory, so software cannot raise it.
 - **Voice prompts:** The Turkish firmware keeps this setting in the low 2 bits of its byte. The vendor software labels the Turkish prompts as "Chinese". CHIRP shows them as **Turkish**.
 - **VOX:** Even when the "Vox" box is ticked, VOX does not work while **VOX Level** is "OFF".
 - **If the vendor software says "Can not find the file setting.ini!":** Move its folder to a path without Turkish characters or spaces, such as `C:\KDC1`. The program cannot find its own files when the folder name contains letters like "İ", "ş" or "ğ".
@@ -217,8 +220,7 @@ Changing the frequency does not change the output power, so it does not increase
 |---|---|
 | Reading from a real radio | ✅ Verified: all 16 channels and settings match the vendor software |
 | Writing to a real radio | ✅ Verified: squelch was changed and uploaded, and a fresh read returned the new value |
-| Password removal | 🧪 Tested on the emulator |
-| 430–440 MHz model | 🧪 Tested on the emulator, not yet on a real radio |
+| 430–440 MHz model | ✅ Verified: transmit and receive on 433 MHz with a Baofeng |
 
 Please share your results with real radios in **Issues**.
 
@@ -231,7 +233,7 @@ python3 tests/test_driver.py chirp
 python3 tests/test_real_image.py chirp
 ```
 
-- `tests/test_driver.py`: On an emulated KD-C1T (`tests/fake_kdc1t.py`), checks that CHIRP's stock KD-C1 driver fails and that this driver reads, writes, clears the password and validates the amateur band correctly.
+- `tests/test_driver.py`: On an emulated KD-C1T (`tests/fake_kdc1t.py`), checks that CHIRP's stock KD-C1 driver fails and that this driver reads, writes and validates the amateur band correctly.
 - `tests/test_real_image.py`: Checks that channels and settings decode correctly from an image downloaded from a real radio (`tests/images/WLN_KD-C1T.img`).
 
 ### Extra tool: protocol scanner
@@ -244,18 +246,19 @@ python3 tools/protocol_scan.py COM1                    # Windows
 python3 tools/protocol_scan.py /dev/cu.usbserial-120   # macOS
 ```
 
----
-
-## Author
+### Author
 
 **Melih – TA2BCE**
 
-- 🌍 [Ham Radio Bank](https://mdev.tr/hamradiobank): A ham radio toolkit with Online DMR/Echolink, APRS, SSTV, FT8 Decode/encode, Morse training, a worldwide repeater directory, satellite tracking, a QSL logbook and APRS. [App Store](https://apps.apple.com/app/id6791782004) · [Google Play](https://play.google.com/store/apps/details?id=com.mdev.hamradiobank)
+🌍 [Ham Radio Bank](https://mdev.tr/hamradiobank): Online DMR and EchoLink, online/offline APRS, SSTV, an automatic FT8 decoder, Morse, a worldwide repeater directory and a QSO logbook in one app.
+[App Store](https://apps.apple.com/app/id6791782004) · [Google Play](https://play.google.com/store/apps/details?id=com.mdev.hamradiobank)
 
 73 de TA2BCE
 
-## License
+---
 
-GPL, the same license as CHIRP (see `LICENSE`). Copyright © 2026 Melih, TA2BCE.
+## Lisans / License
 
-This driver builds on CHIRP's KD-C1 / RT22 driver. Thanks to the CHIRP project and its contributors.
+GPL, CHIRP ile aynı lisans / the same license as CHIRP (see `LICENSE`). Copyright © 2026 Melih, TA2BCE.
+
+Bu sürücü CHIRP'in KD-C1 / RT22 sürücüsü üzerine kuruludur; CHIRP projesine ve katkıda bulunanlara teşekkürler. / This driver builds on CHIRP's KD-C1 / RT22 driver. Thanks to the CHIRP project and its contributors.
