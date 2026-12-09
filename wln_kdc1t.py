@@ -215,6 +215,8 @@ class KDC1TRadio(retevis_rt22.KDC1):
         # This is the PMR446 version: the radio itself only accepts the
         # PMR446 channels (446.00625 - 446.19375 MHz).
         rf.valid_bands = [(446000000, 446200000)]
+        # Factory channels use non-standard codes such as D123N
+        rf.valid_dtcs_codes = chirp_common.ALL_DTCS_CODES
         return rf
 
     @classmethod
@@ -307,7 +309,7 @@ class KDC1TRadio(retevis_rt22.KDC1):
 
 @directory.register
 class KDC1THamRadio(KDC1TRadio):
-    """WLN KD-C1T, experimental 70 cm amateur band (licensed operators)"""
+    """WLN KD-C1T, 70 cm amateur band (licensed operators)"""
     MODEL = "KD-C1T (430-440 HAM)"
 
     @classmethod
@@ -315,10 +317,9 @@ class KDC1THamRadio(KDC1TRadio):
         rp = super().get_prompts()
         rp.experimental = (
             "For licensed amateur radio operators only. Frequencies outside "
-            "PMR446 are limited to the 430-440 MHz amateur band. The radio's "
-            "PMR446 firmware may refuse or ignore them: test one channel on "
-            "Low power with a second radio before relying on it, and keep "
-            "your backup image to restore the original channels.")
+            "PMR446 are limited to the 430-440 MHz amateur band (tested on "
+            "433 MHz with a real KD-C1T). Keep a backup image of the "
+            "original channels.")
         return rp
 
     def get_features(self):
